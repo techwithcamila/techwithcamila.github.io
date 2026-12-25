@@ -2,16 +2,19 @@
 
 Página estática de links do perfil `@techwithcamila`. O site reúne, em um só lugar, os endereços que entram na bio das redes.
 
-A Camila está estudando programação e construindo projetos na prática. Esta versão ainda usa placeholders: os textos, as imagens e os links finais serão enviados depois. Por isso, o arquivo de dados marca os conteúdos de exemplo com `[Exemplo]`.
+Esta versão ainda usa placeholders: os textos, as imagens e os links finais serão enviados depois. Por isso, o arquivo de dados marca os conteúdos de exemplo com `[Exemplo]`.
 
 O projeto usa HTML, CSS e JavaScript puros. Não há etapa de build, framework nem serviço pago. No futuro, a página poderá ser publicada no GitHub Pages em `https://techwithcamila.github.io`.
 
-O perfil é faceless: o cabeçalho é tipográfico, com o selo `tc` em texto, sem foto pessoal e sem avatar de rosto. O visual é editorial e autoral, com fundo lilás em degradê, grão sutil e seções numeradas.
+O perfil é faceless: o avatar é um círculo só com o gradiente lilás esfumado, sem foto, texto, monograma ou borda. A bio da página é mínima: `menos ruído, mais sinal.`
 
 ## Estrutura do projeto
 
 ```text
 .
+├── .cursor
+│   └── rules
+│       └── identidade-visual.mdc
 ├── .gitignore
 ├── .nojekyll
 ├── README.md
@@ -24,16 +27,19 @@ O perfil é faceless: o cabeçalho é tipográfico, com o selo `tc` em texto, se
 │   │   └── favicon.svg
 │   └── js
 │       └── main.js
-└── data
-    └── links.json
+├── data
+│   └── links.json
+└── docs
+    └── identidade-visual.md
 ```
 
 - `index.html`: página principal, com cabeçalho, área dos links e fallback para quando o JavaScript estiver desligado.
-- `assets/css/styles.css`: visual editorial, com a paleta lilás, fundo em degradê e textura de grão.
+- `assets/css/styles.css`: visual calmo, com a paleta lilás suave e fundo em degradê esfumado.
 - `assets/js/main.js`: lê `data/links.json` e monta o cabeçalho, o destaque, as seções e os cards.
 - `data/links.json`: textos do perfil, redes, destaque e seções de links.
-- `assets/images/`: pasta reservada para imagens futuras. O `favicon.svg` é só o ícone da aba.
+- `assets/images/`: pasta reservada para imagens futuras. O `favicon.svg` é o círculo com o mesmo gradiente lilás, sem letra.
 - `.nojekyll`: pede ao GitHub Pages para servir os arquivos estáticos diretamente.
+- `.cursor/rules/identidade-visual.mdc` e `docs/identidade-visual.md`: diretrizes de identidade visual do perfil.
 
 ## Como editar `data/links.json`
 
@@ -42,7 +48,7 @@ Abra `data/links.json` e altere os blocos abaixo.
 ### `profile`
 
 - `handle`: o @ do perfil.
-- `monogram`: até 3 letras do selo ao lado do nome.
+- `bio`: texto curto abaixo do nome. O padrão da página é `menos ruído, mais sinal.`
 - `meta`: lista curta de contexto. Cada item tem `label` e, se quiser, `icon` e `url`.
 - `contact`: linha copiável. Use `label` e `value`. Enquanto não houver um contato final, mantenha o placeholder de exemplo.
 - `shareUrl`: endereço usado pelo botão de compartilhar.
@@ -57,14 +63,14 @@ Fileira de ícones abaixo do cabeçalho. Cada item precisa de `url` e `icon`. `l
 
 Bloco visual opcional, com composição abstrata da paleta. Se o objeto não existir, a seção não aparece.
 
-- `section`: título da seção. A página acrescenta a numeração editorial, como `01`.
+- `section`: título da seção. A página acrescenta a numeração, como `01`.
 - `title`, `description`, `badge`, `meta`, `actionLabel`
 - `url`: destino do card
 - `image`: caminho em `assets/images/` ou URL `https://`. Se estiver vazio, a página mostra um visual placeholder sem rosto.
 
 ### `sections`
 
-Lista de grupos. Cada seção tem `id`, `title` e `links`. A página numera as seções e os cards automaticamente.
+Lista de grupos. Cada seção tem `id`, `title` e `links`. A página numera as seções automaticamente.
 
 Cada link precisa de `title` e `url`. Os campos `subtitle` e `icon` são opcionais. Use apenas endereços `https://`, `http://` ou `mailto:`.
 
@@ -74,7 +80,7 @@ Exemplo de item:
 {
   "id": "projetos",
   "title": "[Exemplo] projetos em andamento",
-  "subtitle": "[Exemplo] o que estou construindo enquanto estudo",
+  "subtitle": "[Exemplo] lista de projetos",
   "url": "https://example.com/projetos",
   "icon": "folder"
 }

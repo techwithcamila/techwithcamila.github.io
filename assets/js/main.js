@@ -30,6 +30,7 @@
   };
 
   var handleEl = document.getElementById("profile-handle");
+  var bioEl = document.getElementById("profile-bio");
   var metaEl = document.getElementById("profile-meta");
   var contactEl = document.getElementById("profile-contact");
   var contactLabelEl = document.getElementById("contact-label");
@@ -42,7 +43,6 @@
   var sectionsEl = document.getElementById("page-sections");
   var footerEl = document.getElementById("footer-text");
   var toastEl = document.getElementById("toast");
-  var monogramEl = document.querySelector(".monogram");
   var toastTimer = 0;
   var contactValue = "";
   var shareUrl = "";
@@ -306,14 +306,15 @@
   function renderProfile(profile) {
     var data = profile && typeof profile === "object" ? profile : {};
     var handle = asText(data.handle) || "@techwithcamila";
-    var monogram = asText(data.monogram) || "tc";
 
     if (handleEl) {
       handleEl.textContent = handle;
     }
 
-    if (monogramEl) {
-      monogramEl.textContent = monogram.slice(0, 3);
+    if (bioEl) {
+      var bio = asText(data.bio) || "menos ruído, mais sinal.";
+      bioEl.textContent = bio;
+      bioEl.hidden = !bio;
     }
 
     renderMeta(data.meta);
@@ -385,10 +386,6 @@
     }
 
     copy.className = "highlight-copy";
-    var kicker = document.createElement("p");
-    kicker.className = "highlight-kicker";
-    kicker.textContent = "destaque principal";
-    copy.appendChild(kicker);
     titleEl.className = "highlight-title";
     titleEl.textContent = title;
     copy.appendChild(titleEl);
@@ -448,23 +445,8 @@
 
   function createHighlightPlaceholder() {
     var placeholder = document.createElement("div");
-    var shapeA = document.createElement("span");
-    var shapeB = document.createElement("span");
-    var shapeC = document.createElement("span");
-    var mark = document.createElement("span");
-
     placeholder.className = "highlight-placeholder";
     placeholder.setAttribute("aria-hidden", "true");
-    shapeA.className = "highlight-shape highlight-shape-a";
-    shapeB.className = "highlight-shape highlight-shape-b";
-    shapeC.className = "highlight-shape highlight-shape-c";
-    mark.className = "highlight-mark";
-    mark.textContent = "estudo em curso";
-
-    placeholder.appendChild(shapeA);
-    placeholder.appendChild(shapeB);
-    placeholder.appendChild(shapeC);
-    placeholder.appendChild(mark);
     return placeholder;
   }
 
