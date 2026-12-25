@@ -1,0 +1,18 @@
+# Sistema
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Ambiente e temporários
+.env
+.env.*
+*.log
+*.tmp
+.cache/

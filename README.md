@@ -1,1 +1,115 @@
-# techwithcamila.github.io
+# Link na bio · @techwithcamila
+
+Página estática de links do perfil `@techwithcamila`. O site reúne, em um só lugar, os endereços que entram na bio das redes.
+
+A Camila está estudando programação e construindo projetos na prática. Esta versão ainda usa placeholders: os textos, as imagens e os links finais serão enviados depois. Por isso, o arquivo de dados marca os conteúdos de exemplo com `[Exemplo]`.
+
+O projeto usa HTML, CSS e JavaScript puros. Não há etapa de build, framework nem serviço pago. No futuro, a página poderá ser publicada no GitHub Pages em `https://techwithcamila.github.io`.
+
+O perfil é faceless: o cabeçalho é tipográfico, com o selo `tc` em texto, sem foto pessoal e sem avatar de rosto. O visual é editorial e autoral, com fundo lilás em degradê, grão sutil e seções numeradas.
+
+## Estrutura do projeto
+
+```text
+.
+├── .gitignore
+├── .nojekyll
+├── README.md
+├── index.html
+├── assets
+│   ├── css
+│   │   └── styles.css
+│   ├── images
+│   │   ├── .gitkeep
+│   │   └── favicon.svg
+│   └── js
+│       └── main.js
+└── data
+    └── links.json
+```
+
+- `index.html`: página principal, com cabeçalho, área dos links e fallback para quando o JavaScript estiver desligado.
+- `assets/css/styles.css`: visual editorial, com a paleta lilás, fundo em degradê e textura de grão.
+- `assets/js/main.js`: lê `data/links.json` e monta o cabeçalho, o destaque, as seções e os cards.
+- `data/links.json`: textos do perfil, redes, destaque e seções de links.
+- `assets/images/`: pasta reservada para imagens futuras. O `favicon.svg` é só o ícone da aba.
+- `.nojekyll`: pede ao GitHub Pages para servir os arquivos estáticos diretamente.
+
+## Como editar `data/links.json`
+
+Abra `data/links.json` e altere os blocos abaixo.
+
+### `profile`
+
+- `handle`: o @ do perfil.
+- `monogram`: até 3 letras do selo ao lado do nome.
+- `meta`: lista curta de contexto. Cada item tem `label` e, se quiser, `icon` e `url`.
+- `contact`: linha copiável. Use `label` e `value`. Enquanto não houver um contato final, mantenha o placeholder de exemplo.
+- `shareUrl`: endereço usado pelo botão de compartilhar.
+
+### `socials`
+
+Fileira de ícones abaixo do cabeçalho. Cada item precisa de `url` e `icon`. `label` vira o nome acessível do ícone.
+
+Ícones aceitos: `spark`, `globe`, `instagram`, `youtube`, `github`, `tiktok`, `folder`, `book`, `code`, `mail`, `link`, `play`.
+
+### `highlight`
+
+Bloco visual opcional, com composição abstrata da paleta. Se o objeto não existir, a seção não aparece.
+
+- `section`: título da seção. A página acrescenta a numeração editorial, como `01`.
+- `title`, `description`, `badge`, `meta`, `actionLabel`
+- `url`: destino do card
+- `image`: caminho em `assets/images/` ou URL `https://`. Se estiver vazio, a página mostra um visual placeholder sem rosto.
+
+### `sections`
+
+Lista de grupos. Cada seção tem `id`, `title` e `links`. A página numera as seções e os cards automaticamente.
+
+Cada link precisa de `title` e `url`. Os campos `subtitle` e `icon` são opcionais. Use apenas endereços `https://`, `http://` ou `mailto:`.
+
+Exemplo de item:
+
+```json
+{
+  "id": "projetos",
+  "title": "[Exemplo] projetos em andamento",
+  "subtitle": "[Exemplo] o que estou construindo enquanto estudo",
+  "url": "https://example.com/projetos",
+  "icon": "folder"
+}
+```
+
+### `footer`
+
+Texto do rodapé. O padrão da página é `@techwithcamila • 2026`.
+
+Enquanto os links reais não chegarem, mantenha o marcador `[Exemplo]` nos títulos e descrições e use URLs de exemplo, como `https://example.com/...`. Não coloque e-mail pessoal, token ou outro dado privado neste arquivo.
+
+Depois de salvar, recarregue a página no navegador.
+
+## Como visualizar localmente
+
+Como a página busca `data/links.json`, ela precisa ser aberta por um servidor HTTP. Abrir o `index.html` direto no navegador pode falhar.
+
+Na pasta do projeto, rode:
+
+```bash
+python3 -m http.server 8000
+```
+
+Depois acesse `http://localhost:8000`.
+
+No VS Code, também dá para usar a extensão Live Server: clique com o botão direito em `index.html` e escolha **Open with Live Server**.
+
+## Como ativar o GitHub Pages depois
+
+O repositório deve permanecer privado até a publicação. Quando for a hora de publicar:
+
+1. Torne o repositório público.
+2. Abra **Settings** → **Pages**.
+3. Em **Build and deployment**, escolha **Deploy from a branch**.
+4. Selecione a branch `main` e a pasta `/ (root)`.
+5. Salve e aguarde a publicação.
+
+O endereço esperado é `https://techwithcamila.github.io`.

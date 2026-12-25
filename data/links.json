@@ -1,0 +1,132 @@
+{
+  "profile": {
+    "handle": "@techwithcamila",
+    "monogram": "tc",
+    "meta": [
+      {
+        "label": "[Exemplo] estudando programação",
+        "icon": "spark"
+      },
+      {
+        "label": "techwithcamila.github.io",
+        "url": "https://techwithcamila.github.io",
+        "icon": "globe"
+      }
+    ],
+    "contact": {
+      "label": "[Exemplo]",
+      "value": "contato@example.com"
+    },
+    "shareUrl": "https://techwithcamila.github.io"
+  },
+  "socials": [
+    {
+      "id": "exemplo-instagram",
+      "name": "Instagram",
+      "label": "[Exemplo] Instagram",
+      "url": "https://example.com/instagram",
+      "icon": "instagram"
+    },
+    {
+      "id": "exemplo-youtube",
+      "name": "YouTube",
+      "label": "[Exemplo] YouTube",
+      "url": "https://example.com/youtube",
+      "icon": "youtube"
+    },
+    {
+      "id": "exemplo-github",
+      "name": "GitHub",
+      "label": "[Exemplo] GitHub",
+      "url": "https://example.com/github",
+      "icon": "github"
+    },
+    {
+      "id": "exemplo-tiktok",
+      "name": "TikTok",
+      "label": "[Exemplo] TikTok",
+      "url": "https://example.com/tiktok",
+      "icon": "tiktok"
+    }
+  ],
+  "highlight": {
+    "section": "em andamento",
+    "title": "[Exemplo] Um projeto que estou construindo",
+    "description": "[Exemplo] Espaço reservado para um destaque visual. A imagem, o texto e o link finais entram depois.",
+    "badge": "novo",
+    "meta": "[Exemplo] dez 2026",
+    "actionLabel": "[Exemplo] abrir",
+    "url": "https://example.com/destaque",
+    "image": ""
+  },
+  "sections": [
+    {
+      "id": "destaque",
+      "title": "destaque",
+      "links": [
+        {
+          "id": "exemplo-projetos",
+          "title": "[Exemplo] projetos em andamento",
+          "subtitle": "[Exemplo] o que estou construindo enquanto estudo",
+          "url": "https://example.com/projetos",
+          "icon": "folder"
+        },
+        {
+          "id": "exemplo-anotacoes",
+          "title": "[Exemplo] anotações de estudo",
+          "subtitle": "[Exemplo] registros do que estou aprendendo na prática",
+          "url": "https://example.com/anotacoes",
+          "icon": "book"
+        }
+      ]
+    },
+    {
+      "id": "projetos",
+      "title": "projetos",
+      "links": [
+        {
+          "id": "exemplo-laboratorio",
+          "title": "[Exemplo] laboratório de prática",
+          "subtitle": "[Exemplo] exercícios e pequenos experimentos",
+          "url": "https://example.com/laboratorio",
+          "icon": "code"
+        },
+        {
+          "id": "exemplo-repositorio",
+          "title": "[Exemplo] repositório de estudos",
+          "subtitle": "[Exemplo] código dos projetos em construção",
+          "url": "https://example.com/repositorio",
+          "icon": "github"
+        }
+      ]
+    },
+    {
+      "id": "mais",
+      "title": "mais por aqui",
+      "links": [
+        {
+          "id": "exemplo-instagram-card",
+          "title": "[Exemplo] instagram",
+          "subtitle": "[Exemplo] bastidores dos estudos e dos projetos",
+          "url": "https://example.com/instagram",
+          "icon": "instagram"
+        },
+        {
+          "id": "exemplo-youtube-card",
+          "title": "[Exemplo] youtube",
+          "subtitle": "[Exemplo] vídeos e anotações em público",
+          "url": "https://example.com/youtube",
+          "icon": "youtube"
+        },
+        {
+          "id": "exemplo-newsletter",
+          "title": "[Exemplo] newsletter",
+          "subtitle": "[Exemplo] um recado ocasional sobre o que estou estudando",
+          "url": "https://example.com/newsletter",
+          "icon": "mail"
+        }
+      ]
+    }
+  ],
+  "footer": "@techwithcamila • 2026"
+}
