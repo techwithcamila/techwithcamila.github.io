@@ -6,7 +6,7 @@ Esta versão ainda usa placeholders: os textos, as imagens e os links finais ser
 
 O projeto usa HTML, CSS e JavaScript puros. Não há etapa de build, framework nem serviço pago. No futuro, a página poderá ser publicada no GitHub Pages em `https://techwithcamila.github.io`.
 
-O perfil é faceless: o avatar é um círculo só com o gradiente lilás esfumado, sem foto, texto, monograma ou borda. A bio da página é mínima: `menos ruído, mais sinal.`
+O perfil é faceless: o avatar é a foto `assets/images/avatar.jpg`, um círculo com o gradiente lilás esfumado, sem rosto, texto, monograma ou borda. A bio da página é mínima: `menos ruído, mais sinal.`
 
 ## Estrutura do projeto
 
@@ -24,6 +24,7 @@ O perfil é faceless: o avatar é um círculo só com o gradiente lilás esfumad
 │   │   └── styles.css
 │   ├── images
 │   │   ├── .gitkeep
+│   │   ├── avatar.jpg
 │   │   └── favicon.svg
 │   └── js
 │       └── main.js
@@ -37,7 +38,7 @@ O perfil é faceless: o avatar é um círculo só com o gradiente lilás esfumad
 - `assets/css/styles.css`: visual calmo, com a paleta lilás suave e fundo em degradê esfumado.
 - `assets/js/main.js`: lê `data/links.json` e monta o cabeçalho, o destaque, as seções e os cards.
 - `data/links.json`: textos do perfil, redes, destaque e seções de links.
-- `assets/images/`: pasta reservada para imagens futuras. O `favicon.svg` é o círculo com o mesmo gradiente lilás, sem letra.
+- `assets/images/`: imagens do site. O `avatar.jpg` é a foto de perfil. O `favicon.svg` é o círculo com o mesmo gradiente lilás, sem letra.
 - `.nojekyll`: pede ao GitHub Pages para servir os arquivos estáticos diretamente.
 - `.cursor/rules/identidade-visual.mdc` e `docs/identidade-visual.md`: diretrizes de identidade visual do perfil.
 

@@ -17,15 +17,6 @@
   --font-body: "Outfit", "Segoe UI", "Helvetica Neue", sans-serif;
   --page-width: 26.5rem;
   --ease: 200ms ease;
-  --mesh-avatar:
-    radial-gradient(ellipse 78% 68% at 76% 18%, rgba(205, 180, 240, 0.95) 0%, transparent 58%),
-    radial-gradient(ellipse 62% 54% at 90% 46%, rgba(232, 140, 190, 0.72) 0%, transparent 56%),
-    radial-gradient(ellipse 58% 50% at 48% 36%, rgba(190, 130, 235, 0.7) 0%, transparent 60%),
-    radial-gradient(ellipse 64% 56% at 16% 26%, rgba(215, 45, 175, 0.55) 0%, transparent 58%),
-    radial-gradient(ellipse 70% 62% at 18% 48%, rgba(150, 20, 210, 0.62) 0%, transparent 60%),
-    radial-gradient(ellipse 78% 70% at 10% 90%, #2b08a0 0%, transparent 62%),
-    radial-gradient(ellipse 58% 52% at 84% 88%, rgba(150, 45, 220, 0.7) 0%, transparent 58%),
-    linear-gradient(145deg, #9614d2 0%, #be82eb 100%);
 }
 
 *,
@@ -96,13 +87,11 @@ body {
 }
 
 .avatar {
+  display: block;
   width: 4.35rem;
   height: 4.35rem;
   border-radius: 50%;
-  background-color: #9614d2;
-  background-image: var(--mesh-avatar);
-  background-repeat: no-repeat;
-  background-size: cover;
+  object-fit: cover;
 }
 
 .share-button,
