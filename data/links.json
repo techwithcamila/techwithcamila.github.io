@@ -17,6 +17,20 @@
   },
   "socials": [
     {
+      "id": "x",
+      "name": "X",
+      "label": "X",
+      "url": "https://x.com/techwithcamila",
+      "icon": "x"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/camilaasanchez/",
+      "icon": "linkedin"
+    },
+    {
       "id": "exemplo-instagram",
       "name": "[Exemplo] Instagram",
       "label": "[Exemplo] Instagram",
@@ -100,6 +114,20 @@
       "id": "redes",
       "title": "redes",
       "links": [
+        {
+          "id": "x-card",
+          "title": "x",
+          "subtitle": "perfil no X",
+          "url": "https://x.com/techwithcamila",
+          "icon": "x"
+        },
+        {
+          "id": "linkedin-card",
+          "title": "linkedin",
+          "subtitle": "perfil no LinkedIn",
+          "url": "https://www.linkedin.com/in/camilaasanchez/",
+          "icon": "linkedin"
+        },
         {
           "id": "exemplo-instagram-card",
           "title": "[Exemplo] instagram",
