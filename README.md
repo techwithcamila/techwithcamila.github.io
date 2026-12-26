@@ -58,7 +58,7 @@ Abra `data/links.json` e altere os blocos abaixo.
 
 Fileira de ícones abaixo do cabeçalho. Cada item precisa de `url` e `icon`. `label` vira o nome acessível do ícone.
 
-Ícones aceitos: `spark`, `globe`, `instagram`, `youtube`, `github`, `tiktok`, `folder`, `book`, `code`, `mail`, `link`, `play`.
+Ícones aceitos: `spark`, `globe`, `instagram`, `youtube`, `github`, `tiktok`, `x`, `linkedin`, `folder`, `book`, `code`, `mail`, `link`, `play`.
 
 ### `highlight`
 
