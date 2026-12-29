@@ -50,7 +50,7 @@ O perfil é faceless: o avatar é a foto `assets/images/avatar.jpg`, um círculo
 - `index.html`: página principal, com cabeçalho, área dos links e fallback para quando o JavaScript estiver desligado.
 - `assets/css/styles.css`: visual calmo, com a paleta lilás suave e fundo em degradê esfumado.
 - `assets/fonts/`: a fonte Outfit fica no próprio repositório, sem CDN de terceiros.
-- `assets/js/main.js`: lê `data/links.json` e monta o cabeçalho, o destaque, as seções e os cards.
+- `assets/js/main.js`: lê `data/links.json` e monta o cabeçalho, o destaque, as seções e os cards. Os ícones de marca (X, Instagram, LinkedIn, YouTube, GitHub e TikTok) usam os traçados do Simple Icons, gravados no próprio arquivo.
 - `data/links.json`: textos do perfil, redes, destaque e seções de links.
 - `assets/images/`: imagens do site. O `avatar.jpg` é a foto de perfil. O `favicon.svg` é o círculo com o mesmo gradiente lilás, sem letra.
 - `.nojekyll`: pede ao GitHub Pages para servir os arquivos estáticos diretamente.
