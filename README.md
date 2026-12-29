@@ -69,7 +69,7 @@ Abra `data/links.json` e altere os blocos abaixo.
 - `handle`: o @ do perfil.
 - `bio`: texto curto abaixo do nome. Se ficar vazio, a linha da bio não aparece.
 - `meta`: lista curta de contexto. Cada item tem `label` e, se quiser, `icon` e `url`.
-- `contact`: linha copiável. Use `label` e `value`. Enquanto não houver um contato final, mantenha o placeholder de exemplo.
+- `contact`: linha copiável. Use `label` e `value`. O contato público da página é `Business and collabs:` com o e-mail `techwithcamila@gmail.com`.
 - `shareUrl`: endereço usado pelo botão de compartilhar.
 
 ### `socials`
@@ -109,7 +109,7 @@ Exemplo de item:
 
 Texto do rodapé. O padrão da página é `@techwithcamila • 2026`.
 
-Enquanto os links reais não chegarem, mantenha o marcador `[Exemplo]` nos títulos e descrições e use URLs de exemplo, como `https://example.com/...`. Não coloque e-mail pessoal, token ou outro dado privado neste arquivo.
+Enquanto os links reais não chegarem, mantenha o marcador `[Exemplo]` nos títulos e descrições e use URLs de exemplo, como `https://example.com/...`. O único e-mail permitido neste arquivo é o contato público `techwithcamila@gmail.com`. Não coloque token ou outro dado privado.
 
 Depois de salvar, recarregue a página no navegador.
 
