@@ -37,7 +37,7 @@ A página busca `data/links.json`, então precisa de um servidor HTTP.
 python3 scripts/capturar-telas.py --saida screenshots
 ```
 
-O script sobe `python3 -m http.server`, abre o Chrome headless e grava:
+O script sobe um servidor HTTP só em loopback, abre o Chrome headless e grava:
 
 - `screenshots/celular.png` com largura 390px
 - `screenshots/desktop.png` com largura 1280px
