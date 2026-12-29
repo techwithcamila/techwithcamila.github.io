@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Links do perfil @techwithcamila. menos ruído, mais sinal."
+    />
+    <meta name="theme-color" content="#1a1422" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>@techwithcamila · Link na bio</title>
+    <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <script src="./assets/js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+    <div class="page">
+      <header class="site-header">
+        <div class="masthead">
+          <img
+            class="avatar"
+            src="./assets/images/avatar.jpg"
+            alt=""
+            width="1024"
+            height="1024"
+          />
+          <button
+            id="share-button"
+            class="share-button"
+            type="button"
+            aria-label="Compartilhar esta página"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                d="M12 3.5v10.2M8.2 7.1 12 3.5l3.8 3.6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6.2 11.2v7.1c0 .9.7 1.6 1.6 1.6h8.4c.9 0 1.6-.7 1.6-1.6v-7.1"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>compartilhar</span>
+          </button>
+        </div>
+
+        <h1 id="profile-handle">@techwithcamila</h1>
+        <p id="profile-bio" class="profile-bio">menos ruído, mais sinal.</p>
+
+        <p id="profile-meta" class="profile-meta">
+          <span>techwithcamila.github.io</span>
+        </p>
+
+        <p id="profile-contact" class="profile-contact" hidden>
+          <span id="contact-label" class="contact-label"></span>
+          <span id="contact-value" class="contact-value"></span>
+          <button
+            id="copy-contact"
+            class="copy-button"
+            type="button"
+            aria-label="Copiar contato de exemplo"
+            hidden
+          >
+            copiar
+          </button>
+        </p>
+
+        <nav id="social-nav" class="social-nav" aria-label="Redes de exemplo" hidden>
+          <ul id="social-list" class="social-list"></ul>
+        </nav>
+      </header>
+
+      <main id="conteudo" class="site-main">
+        <noscript>
+          <p class="notice" role="status">
+            Esta página precisa de JavaScript para carregar a lista de links.
+            Ative o JavaScript no navegador e recarregue.
+          </p>
+        </noscript>
+
+        <p id="status" class="status" role="status" aria-live="polite">
+          Carregando links…
+        </p>
+
+        <div id="page-sections"></div>
+      </main>
+
+      <footer class="site-footer">
+        <p id="footer-text">@techwithcamila • 2026</p>
+      </footer>
+    </div>
+
+    <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+  </body>
+</html>

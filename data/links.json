@@ -1,0 +1,156 @@
+{
+  "profile": {
+    "handle": "@techwithcamila",
+    "bio": "menos ruído, mais sinal.",
+    "meta": [
+      {
+        "label": "techwithcamila.github.io",
+        "url": "https://techwithcamila.github.io",
+        "icon": "globe"
+      }
+    ],
+    "contact": {
+      "label": "[Exemplo]",
+      "value": "contato@example.com"
+    },
+    "shareUrl": "https://techwithcamila.github.io"
+  },
+  "socials": [
+    {
+      "id": "x",
+      "name": "X",
+      "label": "X",
+      "url": "https://x.com/techwithcamila",
+      "icon": "x"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/camilaasanchez/",
+      "icon": "linkedin"
+    },
+    {
+      "id": "exemplo-instagram",
+      "name": "[Exemplo] Instagram",
+      "label": "[Exemplo] Instagram",
+      "url": "https://example.com/instagram",
+      "icon": "instagram"
+    },
+    {
+      "id": "exemplo-youtube",
+      "name": "[Exemplo] YouTube",
+      "label": "[Exemplo] YouTube",
+      "url": "https://example.com/youtube",
+      "icon": "youtube"
+    },
+    {
+      "id": "exemplo-github",
+      "name": "[Exemplo] GitHub",
+      "label": "[Exemplo] GitHub",
+      "url": "https://example.com/github",
+      "icon": "github"
+    },
+    {
+      "id": "exemplo-tiktok",
+      "name": "[Exemplo] TikTok",
+      "label": "[Exemplo] TikTok",
+      "url": "https://example.com/tiktok",
+      "icon": "tiktok"
+    }
+  ],
+  "highlight": {
+    "section": "agora",
+    "title": "[Exemplo] Destaque principal",
+    "description": "[Exemplo] Espaço reservado para o destaque visual. O texto e o link finais entram depois.",
+    "badge": "novo",
+    "meta": "[Exemplo] dez 2026",
+    "actionLabel": "[Exemplo] abrir",
+    "url": "https://example.com/destaque",
+    "image": ""
+  },
+  "sections": [
+    {
+      "id": "links",
+      "title": "links",
+      "links": [
+        {
+          "id": "exemplo-projetos",
+          "title": "[Exemplo] projetos",
+          "subtitle": "[Exemplo] lista de projetos",
+          "url": "https://example.com/projetos",
+          "icon": "folder"
+        },
+        {
+          "id": "exemplo-anotacoes",
+          "title": "[Exemplo] anotações",
+          "subtitle": "[Exemplo] notas públicas",
+          "url": "https://example.com/anotacoes",
+          "icon": "book"
+        }
+      ]
+    },
+    {
+      "id": "mais",
+      "title": "mais",
+      "links": [
+        {
+          "id": "exemplo-laboratorio",
+          "title": "[Exemplo] laboratório",
+          "subtitle": "[Exemplo] experimentos",
+          "url": "https://example.com/laboratorio",
+          "icon": "code"
+        },
+        {
+          "id": "exemplo-repositorio",
+          "title": "[Exemplo] repositório",
+          "subtitle": "[Exemplo] código público",
+          "url": "https://example.com/repositorio",
+          "icon": "github"
+        }
+      ]
+    },
+    {
+      "id": "redes",
+      "title": "redes",
+      "links": [
+        {
+          "id": "x-card",
+          "title": "x",
+          "subtitle": "perfil no X",
+          "url": "https://x.com/techwithcamila",
+          "icon": "x"
+        },
+        {
+          "id": "linkedin-card",
+          "title": "linkedin",
+          "subtitle": "perfil no LinkedIn",
+          "url": "https://www.linkedin.com/in/camilaasanchez/",
+          "icon": "linkedin"
+        },
+        {
+          "id": "exemplo-instagram-card",
+          "title": "[Exemplo] instagram",
+          "subtitle": "[Exemplo] perfil no Instagram",
+          "url": "https://example.com/instagram",
+          "icon": "instagram"
+        },
+        {
+          "id": "exemplo-youtube-card",
+          "title": "[Exemplo] youtube",
+          "subtitle": "[Exemplo] canal no YouTube",
+          "url": "https://example.com/youtube",
+          "icon": "youtube"
+        },
+        {
+          "id": "exemplo-newsletter",
+          "title": "[Exemplo] newsletter",
+          "subtitle": "[Exemplo] lista de e-mails",
+          "url": "https://example.com/newsletter",
+          "icon": "mail"
+        }
+      ]
+    }
+  ],
+  "footer": "@techwithcamila • 2026"
+}

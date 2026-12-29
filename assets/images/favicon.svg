@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="luz" cx="72%" cy="22%" r="62%">
+      <stop offset="0%" stop-color="#CDB4F0"/>
+      <stop offset="55%" stop-color="#BE82EB" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#BE82EB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rosa" cx="88%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#E88CBE"/>
+      <stop offset="100%" stop-color="#E88CBE" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="magenta" cx="18%" cy="28%" r="52%">
+      <stop offset="0%" stop-color="#D72DAF"/>
+      <stop offset="100%" stop-color="#D72DAF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violeta" cx="22%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#9614D2"/>
+      <stop offset="100%" stop-color="#9614D2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ancora" cx="14%" cy="86%" r="62%">
+      <stop offset="0%" stop-color="#2B08A0"/>
+      <stop offset="100%" stop-color="#2B08A0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="base" cx="78%" cy="86%" r="55%">
+      <stop offset="0%" stop-color="#962DDC"/>
+      <stop offset="100%" stop-color="#962DDC" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="circulo">
+      <circle cx="32" cy="32" r="32"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#circulo)">
+    <rect width="64" height="64" fill="#9614D2"/>
+    <rect width="64" height="64" fill="url(#violeta)"/>
+    <rect width="64" height="64" fill="url(#magenta)"/>
+    <rect width="64" height="64" fill="url(#luz)"/>
+    <rect width="64" height="64" fill="url(#rosa)"/>
+    <rect width="64" height="64" fill="url(#ancora)"/>
+    <rect width="64" height="64" fill="url(#base)"/>
+  </g>
+</svg>

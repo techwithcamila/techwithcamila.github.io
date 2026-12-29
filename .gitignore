@@ -1,0 +1,25 @@
+# Sistema
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Ambiente, credenciais e temporários
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_ed25519
+credentials.json
+*.log
+*.tmp
+.cache/
+screenshots/
+__pycache__/
