@@ -197,10 +197,15 @@ body {
 }
 
 .meta-icon,
-.social-link svg,
 .link-icon svg {
   width: 0.9rem;
   height: 0.9rem;
+  display: block;
+}
+
+.social-link svg {
+  width: 1.05rem;
+  height: 1.05rem;
   display: block;
 }
 
@@ -243,14 +248,15 @@ body {
 .social-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.38rem;
-  min-height: 2rem;
-  padding: 0.26rem 0.65rem;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  min-height: 2.35rem;
+  padding: 0;
   border: 1px solid var(--color-line);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.03);
   color: var(--color-muted);
-  font-size: 0.8rem;
   text-decoration: none;
   transition:
     color var(--ease),
