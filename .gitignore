@@ -16,3 +16,5 @@ Desktop.ini
 *.log
 *.tmp
 .cache/
+screenshots/
+__pycache__/

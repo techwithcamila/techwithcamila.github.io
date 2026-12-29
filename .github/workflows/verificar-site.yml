@@ -1,0 +1,52 @@
+name: Verificar site
+
+on:
+  push:
+    paths:
+      - "index.html"
+      - "assets/**"
+      - "data/**"
+      - "scripts/**"
+      - "README.md"
+      - ".github/workflows/verificar-site.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - "assets/**"
+      - "data/**"
+      - "scripts/**"
+      - "README.md"
+      - ".github/workflows/verificar-site.yml"
+
+concurrency:
+  group: verificar-site-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Checar site
+        run: python3 scripts/checar-site.py
+
+      - name: Capturar telas
+        run: python3 scripts/capturar-telas.py --saida screenshots
+
+      - name: Enviar screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots-link-na-bio
+          path: screenshots/
+          if-no-files-found: error
