@@ -319,7 +319,7 @@
     }
 
     if (bioEl) {
-      var bio = asText(data.bio) || "menos ruído, mais sinal.";
+      var bio = asText(data.bio);
       bioEl.textContent = bio;
       bioEl.hidden = !bio;
     }

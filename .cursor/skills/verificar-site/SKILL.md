@@ -48,7 +48,7 @@ Se o Chrome não estiver no `PATH`, defina `CHROME_BIN` com o executável dispon
 
 Abra as duas capturas e compare com o visual anterior da mesma página:
 
-- avatar circular, bio `menos ruído, mais sinal.` e handle `@techwithcamila`
+- avatar circular e handle `@techwithcamila`
 - lista de links carregada, sem a mensagem de erro
 - layout legível no celular e no desktop
 - nenhum termo rejeitado, placeholder quebrado ou regressão visual óbvia

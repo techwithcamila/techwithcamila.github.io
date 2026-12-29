@@ -290,7 +290,8 @@ def checar_json(relatorio: Relatorio) -> dict | None:
         relatorio.erro("data/links.json: profile deve ser um objeto")
     else:
         exigir_texto(relatorio, perfil.get("handle"), "profile.handle")
-        exigir_texto(relatorio, perfil.get("bio"), "profile.bio")
+        if "bio" in perfil:
+            exigir_texto(relatorio, perfil.get("bio"), "profile.bio", obrigatorio=False)
         checar_url_campo(relatorio, perfil.get("shareUrl"), "profile.shareUrl")
 
         meta = perfil.get("meta")
