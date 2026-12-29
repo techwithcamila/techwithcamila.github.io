@@ -609,7 +609,7 @@
         copyText(contactValue)
           .then(function () {
             copyContactBtn.textContent = "copiado";
-            showToast("Contato de exemplo copiado.");
+            showToast("E-mail de contato copiado.");
             window.setTimeout(function () {
               copyContactBtn.textContent = "copiar";
             }, 1800);

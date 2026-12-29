@@ -123,6 +123,7 @@ EMAIL_PESSOAL_RE = re.compile(
     r"\b[A-Z0-9._%+-]+@(?!example\.com\b)[A-Z0-9.-]+\.[A-Z]{2,}\b",
     re.IGNORECASE,
 )
+EMAIL_CONTATO_PUBLICO = "techwithcamila@gmail.com"
 
 
 def parece_ip(linha: str) -> bool:
@@ -711,7 +712,8 @@ def checar_dados_locais(relatorio: Relatorio) -> None:
                 relatorio.erro(f"{rel}:{numero}: endereço IP não pode aparecer em arquivo versionado")
             if CAMINHO_USUARIO_RE.search(linha):
                 relatorio.erro(f"{rel}:{numero}: caminho local de usuário não pode aparecer em arquivo versionado")
-            if EMAIL_PESSOAL_RE.search(linha):
+            linha_sem_contato = linha.replace(EMAIL_CONTATO_PUBLICO, "")
+            if EMAIL_PESSOAL_RE.search(linha_sem_contato):
                 relatorio.erro(f"{rel}:{numero}: e-mail pessoal não pode aparecer em arquivo versionado")
 
 
