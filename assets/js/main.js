@@ -4,7 +4,6 @@
   var DATA_URL = "./data/links.json";
   var ALLOWED_PROTOCOLS = {
     "https:": true,
-    "http:": true,
     "mailto:": true,
   };
   var SAFE_IMAGE_PATH = /^(\.\/)?assets\/images\/[A-Za-z0-9._/-]+$/;
@@ -114,7 +113,7 @@
     }
 
     var parsed = parseSafeUrl(raw);
-    if (parsed && (parsed.protocol === "https:" || parsed.protocol === "http:")) {
+    if (parsed && parsed.protocol === "https:") {
       return parsed.href;
     }
 
@@ -123,7 +122,7 @@
 
   function isExternalHttpUrl(parsedUrl) {
     return (
-      (parsedUrl.protocol === "https:" || parsedUrl.protocol === "http:") &&
+      parsedUrl.protocol === "https:" &&
       parsedUrl.origin !== window.location.origin
     );
   }

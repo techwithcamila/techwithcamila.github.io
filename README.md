@@ -13,8 +13,14 @@ O perfil é faceless: o avatar é a foto `assets/images/avatar.jpg`, um círculo
 ```text
 .
 ├── .cursor
-│   └── rules
-│       └── identidade-visual.mdc
+│   ├── rules
+│   │   └── identidade-visual.mdc
+│   └── skills
+│       └── verificar-site
+│           └── SKILL.md
+├── .github
+│   └── workflows
+│       └── verificar-site.yml
 ├── .gitignore
 ├── .nojekyll
 ├── README.md
@@ -22,6 +28,10 @@ O perfil é faceless: o avatar é a foto `assets/images/avatar.jpg`, um círculo
 ├── assets
 │   ├── css
 │   │   └── styles.css
+│   ├── fonts
+│   │   ├── OFL.txt
+│   │   ├── outfit-latin-ext.woff2
+│   │   └── outfit-latin.woff2
 │   ├── images
 │   │   ├── .gitkeep
 │   │   ├── avatar.jpg
@@ -30,17 +40,25 @@ O perfil é faceless: o avatar é a foto `assets/images/avatar.jpg`, um círculo
 │       └── main.js
 ├── data
 │   └── links.json
-└── docs
-    └── identidade-visual.md
+├── docs
+│   └── identidade-visual.md
+└── scripts
+    ├── capturar-telas.py
+    └── checar-site.py
 ```
 
 - `index.html`: página principal, com cabeçalho, área dos links e fallback para quando o JavaScript estiver desligado.
 - `assets/css/styles.css`: visual calmo, com a paleta lilás suave e fundo em degradê esfumado.
+- `assets/fonts/`: a fonte Outfit fica no próprio repositório, sem CDN de terceiros.
 - `assets/js/main.js`: lê `data/links.json` e monta o cabeçalho, o destaque, as seções e os cards.
 - `data/links.json`: textos do perfil, redes, destaque e seções de links.
 - `assets/images/`: imagens do site. O `avatar.jpg` é a foto de perfil. O `favicon.svg` é o círculo com o mesmo gradiente lilás, sem letra.
 - `.nojekyll`: pede ao GitHub Pages para servir os arquivos estáticos diretamente.
 - `.cursor/rules/identidade-visual.mdc` e `docs/identidade-visual.md`: diretrizes de identidade visual do perfil.
+- `scripts/checar-site.py`: checagens mecânicas do site, só com a biblioteca padrão do Python.
+- `scripts/capturar-telas.py`: sobe o servidor local e grava screenshots de celular e desktop.
+- `.github/workflows/verificar-site.yml`: roda a checagem e publica os screenshots no GitHub Actions.
+- `.cursor/skills/verificar-site/SKILL.md`: passo a passo para um agente verificar o próprio trabalho.
 
 ## Como editar `data/links.json`
 
@@ -73,7 +91,7 @@ Bloco visual opcional, com composição abstrata da paleta. Se o objeto não exi
 
 Lista de grupos. Cada seção tem `id`, `title` e `links`. A página numera as seções automaticamente.
 
-Cada link precisa de `title` e `url`. Os campos `subtitle` e `icon` são opcionais. Use apenas endereços `https://`, `http://` ou `mailto:`.
+Cada link precisa de `title` e `url`. Os campos `subtitle` e `icon` são opcionais. Use apenas endereços `https://` ou `mailto:`.
 
 Exemplo de item:
 
@@ -99,15 +117,27 @@ Depois de salvar, recarregue a página no navegador.
 
 Como a página busca `data/links.json`, ela precisa ser aberta por um servidor HTTP. Abrir o `index.html` direto no navegador pode falhar.
 
-Na pasta do projeto, rode:
-
-```bash
-python3 -m http.server 8000
-```
-
-Depois acesse `http://localhost:8000`.
+Na pasta do projeto, rode um servidor HTTP preso à interface de loopback, na porta 8000. Depois abra no navegador a página servida nessa porta.
 
 No VS Code, também dá para usar a extensão Live Server: clique com o botão direito em `index.html` e escolha **Open with Live Server**.
+
+## Verificação
+
+Antes de considerar uma mudança pronta, rode a checagem mecânica na pasta do projeto:
+
+```bash
+python3 scripts/checar-site.py
+```
+
+O script confere o JSON, o HTML, os arquivos locais, o formato dos links e as regras do site. Ele sai com erro se algo reprovar. A checagem HTTP dos links externos aparece só como aviso.
+
+Em seguida, gere as capturas de celular e desktop:
+
+```bash
+python3 scripts/capturar-telas.py --saida screenshots
+```
+
+Compare as imagens com o estado anterior da página. No GitHub, o workflow `Verificar site` repete esses passos e guarda os screenshots como artifact.
 
 ## Como ativar o GitHub Pages depois
 
