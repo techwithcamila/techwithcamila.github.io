@@ -97,9 +97,16 @@
       ]
     },
     {
-      "id": "redes",
-      "title": "redes",
+      "id": "more-about-me",
+      "title": "MORE ABOUT ME",
       "links": [
+        {
+          "id": "github-card",
+          "title": "github",
+          "subtitle": "perfil no GitHub",
+          "url": "https://github.com/camilaasanchez",
+          "icon": "github"
+        },
         {
           "id": "x-card",
           "title": "x",
