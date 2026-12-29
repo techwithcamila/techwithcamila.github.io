@@ -10,9 +10,14 @@ Desktop.ini
 *.swo
 *~
 
-# Ambiente e temporários
+# Ambiente, credenciais e temporários
 .env
 .env.*
+*.pem
+*.key
+id_rsa
+id_ed25519
+credentials.json
 *.log
 *.tmp
 .cache/

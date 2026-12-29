@@ -28,6 +28,10 @@ O perfil é faceless: o avatar é a foto `assets/images/avatar.jpg`, um círculo
 ├── assets
 │   ├── css
 │   │   └── styles.css
+│   ├── fonts
+│   │   ├── OFL.txt
+│   │   ├── outfit-latin-ext.woff2
+│   │   └── outfit-latin.woff2
 │   ├── images
 │   │   ├── .gitkeep
 │   │   ├── avatar.jpg
@@ -45,6 +49,7 @@ O perfil é faceless: o avatar é a foto `assets/images/avatar.jpg`, um círculo
 
 - `index.html`: página principal, com cabeçalho, área dos links e fallback para quando o JavaScript estiver desligado.
 - `assets/css/styles.css`: visual calmo, com a paleta lilás suave e fundo em degradê esfumado.
+- `assets/fonts/`: a fonte Outfit fica no próprio repositório, sem CDN de terceiros.
 - `assets/js/main.js`: lê `data/links.json` e monta o cabeçalho, o destaque, as seções e os cards.
 - `data/links.json`: textos do perfil, redes, destaque e seções de links.
 - `assets/images/`: imagens do site. O `avatar.jpg` é a foto de perfil. O `favicon.svg` é o círculo com o mesmo gradiente lilás, sem letra.
@@ -112,13 +117,7 @@ Depois de salvar, recarregue a página no navegador.
 
 Como a página busca `data/links.json`, ela precisa ser aberta por um servidor HTTP. Abrir o `index.html` direto no navegador pode falhar.
 
-Na pasta do projeto, rode:
-
-```bash
-python3 -m http.server 8000
-```
-
-Depois abra no navegador a página servida na porta 8000.
+Na pasta do projeto, rode um servidor HTTP preso à interface de loopback, na porta 8000. Depois abra no navegador a página servida nessa porta.
 
 No VS Code, também dá para usar a extensão Live Server: clique com o botão direito em `index.html` e escolha **Open with Live Server**.
 

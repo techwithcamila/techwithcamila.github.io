@@ -83,6 +83,8 @@ ARQUIVOS_SITE = (
     "assets/js/main.js",
     "data/links.json",
     "assets/images/favicon.svg",
+    "assets/fonts/outfit-latin.woff2",
+    "assets/fonts/outfit-latin-ext.woff2",
 )
 
 EXTENSOES_TEXTO = {
@@ -379,6 +381,7 @@ class AnalisadorHtml(HTMLParser):
         self.pilha: list[tuple[str, int]] = []
         self.lang = ""
         self.viu_html = False
+        self.viu_csp = False
         self.referencias: list[tuple[str, str, str]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -425,6 +428,36 @@ class AnalisadorHtml(HTMLParser):
         if tag == "img" and "alt" not in atributos:
             self.relatorio.erro(f"{relativo(self.origem)}:{linha}: imagem sem atributo alt")
 
+        if tag == "meta" and atributos.get("http-equiv", "").lower() == "content-security-policy":
+            self.viu_csp = True
+            politica = atributos.get("content", "")
+            if "default-src 'self'" not in politica or "script-src 'self'" not in politica:
+                self.relatorio.erro(
+                    f"{relativo(self.origem)}:{linha}: Content-Security-Policy precisa restringir default-src e script-src a 'self'"
+                )
+            if "https://fonts.googleapis.com" in politica or "https://fonts.gstatic.com" in politica:
+                self.relatorio.erro(
+                    f"{relativo(self.origem)}:{linha}: Content-Security-Policy não deve liberar CDN de fonte"
+                )
+
+        recurso = ""
+        if tag == "script":
+            recurso = atributos.get("src", "")
+        elif tag == "link" and atributos.get("rel", "").lower() in {
+            "stylesheet",
+            "preload",
+            "modulepreload",
+            "preconnect",
+            "dns-prefetch",
+        }:
+            recurso = atributos.get("href", "")
+        if recurso:
+            parsed_recurso = urlparse(recurso)
+            if parsed_recurso.scheme in {"http", "https"} or recurso.startswith("//"):
+                self.relatorio.erro(
+                    f"{relativo(self.origem)}:{linha}: recurso externo não permitido: {recurso}"
+                )
+
         if tag == "a" and atributos.get("target", "").lower() == "_blank":
             rel = {parte.lower() for parte in atributos.get("rel", "").split()}
             if "noopener" not in rel or "noreferrer" not in rel:
@@ -450,6 +483,8 @@ class AnalisadorHtml(HTMLParser):
             self.relatorio.erro(
                 f"{relativo(self.origem)}: html precisa de lang=\"pt-BR\" (encontrado: {self.lang or 'ausente'})"
             )
+        if not self.viu_csp:
+            self.relatorio.erro(f"{relativo(self.origem)}: falta Content-Security-Policy em meta http-equiv")
         while self.pilha:
             tag, linha = self.pilha.pop()
             if tag not in TAGS_OPCIONAIS_HTML:
@@ -620,6 +655,8 @@ def checar_js(relatorio: Relatorio) -> None:
         relatorio.erro("assets/js/main.js: precisa carregar data/links.json")
     if "noopener" not in texto or "noreferrer" not in texto:
         relatorio.erro("assets/js/main.js: links externos precisam definir rel noopener noreferrer")
+    if '"http:"' in texto or "'http:'" in texto:
+        relatorio.erro("assets/js/main.js: protocolo http: não pode ser aceito")
 
     json_path = RAIZ / "data" / "links.json"
     if not json_path.is_file():
@@ -678,6 +715,8 @@ def checar_dados_locais(relatorio: Relatorio) -> None:
 
 
 def _status_http(url: str, timeout: float) -> str:
+    if urlparse(url).scheme != "https":
+        return "esquema recusado"
     pedido = Request(
         url,
         method="HEAD",
@@ -685,6 +724,9 @@ def _status_http(url: str, timeout: float) -> str:
     )
     try:
         with urlopen(pedido, timeout=timeout) as resposta:
+            final = resposta.geturl()
+            if urlparse(final).scheme != "https":
+                return "redirecionamento fora de https"
             return str(resposta.status)
     except HTTPError as exc:
         if exc.code in {403, 404, 405, 429, 999}:
@@ -695,6 +737,9 @@ def _status_http(url: str, timeout: float) -> str:
             )
             try:
                 with urlopen(pedido_get, timeout=timeout) as resposta:
+                    final = resposta.geturl()
+                    if urlparse(final).scheme != "https":
+                        return "redirecionamento fora de https"
                     return str(resposta.status)
             except HTTPError as get_exc:
                 return str(get_exc.code)
