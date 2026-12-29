@@ -24,6 +24,13 @@
       "icon": "x"
     },
     {
+      "id": "exemplo-instagram",
+      "name": "Instagram",
+      "label": "Instagram",
+      "url": "https://example.com/instagram",
+      "icon": "instagram"
+    },
+    {
       "id": "linkedin",
       "name": "LinkedIn",
       "label": "LinkedIn",
@@ -31,32 +38,11 @@
       "icon": "linkedin"
     },
     {
-      "id": "exemplo-instagram",
-      "name": "[Exemplo] Instagram",
-      "label": "[Exemplo] Instagram",
-      "url": "https://example.com/instagram",
-      "icon": "instagram"
-    },
-    {
       "id": "exemplo-youtube",
-      "name": "[Exemplo] YouTube",
-      "label": "[Exemplo] YouTube",
+      "name": "YouTube",
+      "label": "YouTube",
       "url": "https://example.com/youtube",
       "icon": "youtube"
-    },
-    {
-      "id": "exemplo-github",
-      "name": "[Exemplo] GitHub",
-      "label": "[Exemplo] GitHub",
-      "url": "https://example.com/github",
-      "icon": "github"
-    },
-    {
-      "id": "exemplo-tiktok",
-      "name": "[Exemplo] TikTok",
-      "label": "[Exemplo] TikTok",
-      "url": "https://example.com/tiktok",
-      "icon": "tiktok"
     }
   ],
   "highlight": {
