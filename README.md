@@ -6,7 +6,7 @@ Esta versão ainda usa placeholders: os textos, as imagens e os links finais ser
 
 O projeto usa HTML, CSS e JavaScript puros. Não há etapa de build, framework nem serviço pago. No futuro, a página poderá ser publicada no GitHub Pages em `https://techwithcamila.github.io`.
 
-O perfil é faceless: o avatar é a foto `assets/images/avatar.jpg`, um círculo com o gradiente lilás esfumado, sem rosto, texto, monograma ou borda. A bio da página é mínima: `menos ruído, mais sinal.`
+O perfil é faceless: o avatar é a foto `assets/images/avatar.jpg`, um círculo com o gradiente lilás esfumado, sem rosto, texto, monograma ou borda. A página não mostra uma frase de bio abaixo do handle.
 
 ## Estrutura do projeto
 
@@ -67,7 +67,7 @@ Abra `data/links.json` e altere os blocos abaixo.
 ### `profile`
 
 - `handle`: o @ do perfil.
-- `bio`: texto curto abaixo do nome. O padrão da página é `menos ruído, mais sinal.`
+- `bio`: texto curto abaixo do nome. Se ficar vazio, a linha da bio não aparece.
 - `meta`: lista curta de contexto. Cada item tem `label` e, se quiser, `icon` e `url`.
 - `contact`: linha copiável. Use `label` e `value`. Enquanto não houver um contato final, mantenha o placeholder de exemplo.
 - `shareUrl`: endereço usado pelo botão de compartilhar.
