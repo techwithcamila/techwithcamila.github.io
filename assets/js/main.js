@@ -298,13 +298,10 @@
 
       var item = document.createElement("li");
       var anchor = document.createElement("a");
-      var name = document.createElement("span");
       anchor.className = "social-link";
       applyLinkAttrs(anchor, parsedUrl);
       anchor.setAttribute("aria-label", label);
       anchor.appendChild(createSvgIcon(asText(social.icon)));
-      name.textContent = asText(social.name) || label;
-      anchor.appendChild(name);
       item.appendChild(anchor);
       socialList.appendChild(item);
       rendered += 1;
