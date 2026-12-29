@@ -61,38 +61,10 @@
       "title": "links",
       "links": [
         {
-          "id": "exemplo-projetos",
-          "title": "[Exemplo] projetos",
-          "subtitle": "[Exemplo] lista de projetos",
-          "url": "https://example.com/projetos",
-          "icon": "folder"
-        },
-        {
-          "id": "exemplo-anotacoes",
-          "title": "[Exemplo] anotações",
-          "subtitle": "[Exemplo] notas públicas",
-          "url": "https://example.com/anotacoes",
-          "icon": "book"
-        }
-      ]
-    },
-    {
-      "id": "mais",
-      "title": "mais",
-      "links": [
-        {
-          "id": "exemplo-laboratorio",
-          "title": "[Exemplo] laboratório",
-          "subtitle": "[Exemplo] experimentos",
-          "url": "https://example.com/laboratorio",
+          "id": "my-setup",
+          "title": "My setup",
+          "url": "https://example.com/setup",
           "icon": "code"
-        },
-        {
-          "id": "exemplo-repositorio",
-          "title": "[Exemplo] repositório",
-          "subtitle": "[Exemplo] código público",
-          "url": "https://example.com/repositorio",
-          "icon": "github"
         }
       ]
     },
@@ -102,45 +74,10 @@
       "links": [
         {
           "id": "github-card",
-          "title": "github",
-          "subtitle": "perfil no GitHub",
+          "title": "GitHub",
+          "subtitle": "My profile",
           "url": "https://github.com/camilaasanchez",
           "icon": "github"
-        },
-        {
-          "id": "x-card",
-          "title": "x",
-          "subtitle": "perfil no X",
-          "url": "https://x.com/techwithcamila",
-          "icon": "x"
-        },
-        {
-          "id": "linkedin-card",
-          "title": "linkedin",
-          "subtitle": "perfil no LinkedIn",
-          "url": "https://www.linkedin.com/in/camilaasanchez/",
-          "icon": "linkedin"
-        },
-        {
-          "id": "exemplo-instagram-card",
-          "title": "[Exemplo] instagram",
-          "subtitle": "[Exemplo] perfil no Instagram",
-          "url": "https://example.com/instagram",
-          "icon": "instagram"
-        },
-        {
-          "id": "exemplo-youtube-card",
-          "title": "[Exemplo] youtube",
-          "subtitle": "[Exemplo] canal no YouTube",
-          "url": "https://example.com/youtube",
-          "icon": "youtube"
-        },
-        {
-          "id": "exemplo-newsletter",
-          "title": "[Exemplo] newsletter",
-          "subtitle": "[Exemplo] lista de e-mails",
-          "url": "https://example.com/newsletter",
-          "icon": "mail"
         }
       ]
     }
