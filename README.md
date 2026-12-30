@@ -2,9 +2,7 @@
 
 Página estática de links do perfil `@techwithcamila`. O site reúne, em um só lugar, os endereços que entram na bio das redes.
 
-Esta versão ainda usa placeholders: os textos, as imagens e os links finais serão enviados depois. Por isso, o arquivo de dados marca os conteúdos de exemplo com `[Exemplo]`.
-
-O projeto usa HTML, CSS e JavaScript puros. Não há etapa de build, framework nem serviço pago. No futuro, a página poderá ser publicada no GitHub Pages em `https://techwithcamila.github.io`.
+O projeto usa HTML, CSS e JavaScript puros, sem etapa de build. O endereço previsto no GitHub Pages é `https://techwithcamila.github.io`.
 
 O perfil é faceless: o avatar é a foto `assets/images/avatar.jpg`, um círculo com o gradiente lilás esfumado, sem rosto, texto, monograma ou borda. A página não mostra uma frase de bio abaixo do handle.
 
@@ -20,6 +18,7 @@ O perfil é faceless: o avatar é a foto `assets/images/avatar.jpg`, um círculo
 │           └── SKILL.md
 ├── .github
 │   └── workflows
+│       ├── publicar-pages.yml
 │       └── verificar-site.yml
 ├── .gitignore
 ├── .nojekyll
@@ -58,6 +57,7 @@ O perfil é faceless: o avatar é a foto `assets/images/avatar.jpg`, um círculo
 - `scripts/checar-site.py`: checagens mecânicas do site, só com a biblioteca padrão do Python.
 - `scripts/capturar-telas.py`: sobe o servidor local e grava screenshots de celular e desktop.
 - `.github/workflows/verificar-site.yml`: roda a checagem e publica os screenshots no GitHub Actions.
+- `.github/workflows/publicar-pages.yml`: publica os arquivos do site no GitHub Pages quando acionado manualmente a partir de `main`.
 - `.cursor/skills/verificar-site/SKILL.md`: passo a passo para um agente verificar o próprio trabalho.
 
 ## Como editar `data/links.json`
@@ -109,7 +109,7 @@ Exemplo de item:
 
 Texto do rodapé. O padrão da página é `@techwithcamila • 2026`.
 
-Enquanto os links reais não chegarem, mantenha o marcador `[Exemplo]` nos títulos e descrições e use URLs de exemplo, como `https://example.com/...`. O único e-mail permitido neste arquivo é o contato público `techwithcamila@gmail.com`. Não coloque token ou outro dado privado.
+Adicione links a `data/links.json` quando os destinos finais estiverem prontos. O único e-mail permitido neste arquivo é o contato público `techwithcamila@gmail.com`.
 
 Depois de salvar, recarregue a página no navegador.
 
@@ -141,12 +141,12 @@ Compare as imagens com o estado anterior da página. No GitHub, o workflow `Veri
 
 ## Como ativar o GitHub Pages depois
 
-O repositório deve permanecer privado até a publicação. Quando for a hora de publicar:
+Para publicar de um repositório pessoal privado, a conta proprietária precisa do GitHub Pro. Repositórios privados de organizações precisam de GitHub Team ou Enterprise. O site publicado é público, enquanto o repositório pode permanecer privado. [Documentação do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-1. Torne o repositório público.
-2. Abra **Settings** → **Pages**.
-3. Em **Build and deployment**, escolha **Deploy from a branch**.
-4. Selecione a branch `main` e a pasta `/ (root)`.
-5. Salve e aguarde a publicação.
+1. Em **Settings** → **Pages** → **Build and deployment**, selecione **GitHub Actions** como fonte.
+2. Em **Actions** → **Publicar no GitHub Pages**, clique em **Run workflow** e selecione `main`.
+3. Confirme a publicação pelo endereço mostrado no ambiente `github-pages`.
+
+O workflow empacota `index.html`, `assets/` e `data/links.json` e só roda sob acionamento manual. Use o mesmo workflow para publicar atualizações.
 
 O endereço esperado é `https://techwithcamila.github.io`.

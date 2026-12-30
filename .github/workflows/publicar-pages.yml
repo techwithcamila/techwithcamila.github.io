@@ -1,0 +1,51 @@
+name: Publicar no GitHub Pages
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Checar site
+        run: python3 scripts/checar-site.py --sem-rede
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Preparar arquivos públicos
+        run: |
+          mkdir -p _site/data
+          cp index.html .nojekyll _site/
+          cp -R assets _site/
+          cp data/links.json _site/data/
+
+      - name: Empacotar site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Publicar site
+        id: publicacao
+        uses: actions/deploy-pages@v4

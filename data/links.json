@@ -24,29 +24,15 @@
       "icon": "x"
     },
     {
-      "id": "exemplo-instagram",
-      "name": "Instagram",
-      "label": "Instagram",
-      "url": "https://example.com/instagram",
-      "icon": "instagram"
-    },
-    {
       "id": "linkedin",
       "name": "LinkedIn",
       "label": "LinkedIn",
       "url": "https://www.linkedin.com/in/camilaasanchez/",
       "icon": "linkedin"
-    },
-    {
-      "id": "exemplo-youtube",
-      "name": "YouTube",
-      "label": "YouTube",
-      "url": "https://example.com/youtube",
-      "icon": "youtube"
     }
   ],
   "highlight": {
-    "section": "agora",
+    "section": "latest on my socials",
     "title": "4 erros reais que me fizeram criar um arquivo simples para meus agentes de IA",
     "description": "Quando um chat corrige um detalhe e outro repete o mesmo erro, a saída foi transformar cada correção em uma regra curta.",
     "badge": "novo",
