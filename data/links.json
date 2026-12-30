@@ -47,13 +47,13 @@
   ],
   "highlight": {
     "section": "agora",
-    "title": "[Exemplo] Destaque principal",
-    "description": "[Exemplo] Espaço reservado para o destaque visual. O texto e o link finais entram depois.",
+    "title": "4 erros reais que me fizeram criar um arquivo simples para meus agentes de IA",
+    "description": "Quando um chat corrige um detalhe e outro repete o mesmo erro, a saída foi transformar cada correção em uma regra curta.",
     "badge": "novo",
-    "meta": "[Exemplo] dez 2026",
-    "actionLabel": "[Exemplo] abrir",
-    "url": "https://example.com/destaque",
-    "image": ""
+    "meta": "dez 2026",
+    "actionLabel": "ler no X",
+    "url": "https://x.com/techwithcamila/status/2138287725245509961",
+    "image": "assets/images/capa-artigo-agentes-ia.jpg"
   },
   "sections": [
     {
