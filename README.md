@@ -1,43 +1,43 @@
 <div align="center">
 
-🇺🇸 **English** · 🇧🇷 [Português (Brasil)](README.pt-BR.md)
+🇧🇷 **Português (Brasil)** · 🇺🇸 [English](README.en.md)
 
 # ✦ Tech with Camila
 
-**One link in bio. A home for everything I share.**
+**Um link na bio. Um lugar para tudo que compartilho.**
 
-A static page for the Tech with Camila profile, built with HTML, CSS and JavaScript.
+Uma página estática para o perfil Tech with Camila, feita com HTML, CSS e JavaScript.
 
-![HTML](https://img.shields.io/badge/HTML-Static-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-Responsive-663399?style=for-the-badge&logo=css&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Hosting-A78BFA?style=for-the-badge&logo=github&logoColor=white)
+![HTML](https://img.shields.io/badge/HTML-Est%C3%A1tico-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-Responsivo-663399?style=for-the-badge&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-Puro-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Hospedagem-A78BFA?style=for-the-badge&logo=github&logoColor=white)
 
-[About](#about) · [Showcase](#showcase) · [Getting Started](#getting-started) · [Architecture](#architecture) · [Customization](#customization) · [Verification](#verification) · [Publishing](#publishing) · [Author](#author)
+[Sobre](#sobre) · [Demonstração](#demonstração) · [Primeiros passos](#primeiros-passos) · [Arquitetura](#arquitetura) · [Personalização](#personalização) · [Verificação](#verificação) · [Publicação](#publicação) · [Autora](#autora)
 
 </div>
 
 ---
 
-## About
+## Sobre
 
-**Tech with Camila** brings social profiles, a featured resource and groups of links together on one page. A soft lilac gradient, an abstract avatar and the self-hosted Outfit font carry the profile’s visual identity.
+**Tech with Camila** reúne perfis nas redes, um conteúdo em destaque e grupos de links em uma só página. O degradê lilás suave, o avatar abstrato e a fonte Outfit, servida pelo próprio site, compõem a identidade visual do perfil.
 
-The page loads its content from a single JSON file and runs directly in the browser without a build step.
+A página carrega o conteúdo de um único arquivo JSON e roda direto no navegador, sem etapa de build.
 
-## Showcase
+## Demonstração
 
 <div align="center">
 
-[**Explore the live link-in-bio page ↗**](https://techwithcamila.github.io/)
+[**Visite a página de link na bio ↗**](https://techwithcamila.github.io/)
 
 </div>
 
-The live site includes grouped links, a featured card, a share button and a copyable business contact.
+O site tem grupos de links, um card em destaque, um botão para compartilhar a página e um contato comercial copiável.
 
-## Getting Started
+## Primeiros passos
 
-Use Python 3 from the project directory to serve the same public files used by the site. The server binds to loopback so the preview stays on your machine.
+Use Python 3 na pasta do projeto para servir os mesmos arquivos públicos usados pelo site. O servidor escuta na interface de loopback, então a prévia fica restrita à sua máquina.
 
 ```bash
 python3 - <<'PY'
@@ -47,14 +47,14 @@ from http.server import ThreadingHTTPServer
 preview = runpy.run_path("scripts/capturar-telas.py")
 host = preview["host_loopback"]()
 with ThreadingHTTPServer((host, 8000), preview["HandlerSite"]) as server:
-    print(f"Preview: http://{host}:8000/", flush=True)
+    print(f"Prévia: http://{host}:8000/", flush=True)
     server.serve_forever()
 PY
 ```
 
-Open the address printed by the server. The page needs HTTP access to load its JSON. Press Ctrl+C to stop the server.
+Abra o endereço exibido pelo servidor. A página precisa de acesso via HTTP para carregar o JSON. Pressione Ctrl+C para parar o servidor.
 
-## Architecture
+## Arquitetura
 
 ```text
 .
@@ -74,78 +74,78 @@ Open the address printed by the server. The page needs HTTP access to load its J
 │   ├── publicar-pages.yml
 │   └── verificar-site.yml
 ├── README.md
-└── README.pt-BR.md
+└── README.en.md
 ```
 
-| File or directory | Responsibility |
+| Arquivo ou pasta | Responsabilidade |
 | :--- | :--- |
-| [`index.html`](index.html) | Page structure and a fallback when JavaScript is disabled |
-| [`styles.css`](assets/css/styles.css), [fonts](assets/fonts/) and [images](assets/images/) | Responsive styling, local Outfit font files, abstract avatar, article cover and favicon |
-| [`main.js`](assets/js/main.js) | Renders the profile, featured card and grouped links, and handles sharing and copying the contact. Social icons use inline Simple Icons paths |
-| [`links.json`](data/links.json) | Content for the profile, social icons, featured card, link groups and footer |
-| [Verification scripts](scripts/) | Site checks and mobile and desktop screenshots |
-| [GitHub Actions workflows](.github/workflows/) | Site verification and manual GitHub Pages publishing |
+| [`index.html`](index.html) | Estrutura da página e mensagem para visitantes com JavaScript desativado |
+| [`styles.css`](assets/css/styles.css), [fontes](assets/fonts/) e [imagens](assets/images/) | Estilo responsivo, arquivos locais da fonte Outfit, avatar abstrato, capa do artigo e favicon |
+| [`main.js`](assets/js/main.js) | Monta o perfil, o destaque e os grupos de links. Também cuida do compartilhamento e da cópia do contato. Os ícones sociais usam traçados do Simple Icons no próprio arquivo |
+| [`links.json`](data/links.json) | Conteúdo do perfil, das redes, do destaque, dos grupos de links e do rodapé |
+| [Scripts de verificação](scripts/) | Checagens do site e capturas de tela em celular e desktop |
+| [Workflows do GitHub Actions](.github/workflows/) | Verificação do site e publicação manual no GitHub Pages |
 
-### Rendering flow
+### Fluxo de renderização
 
 ```mermaid
 flowchart LR
     HTML["index.html"] --> JS["assets/js/main.js"]
     JSON["data/links.json"] --> JS
-    JS --> PAGE["Profile, featured card and link groups"]
-    CSS["Styles, fonts and images"] --> PAGE
+    JS --> PAGE["Perfil, destaque e grupos de links"]
+    CSS["Estilos, fontes e imagens"] --> PAGE
 ```
 
-## Customization
+## Personalização
 
-Edit [`data/links.json`](data/links.json) and reload the page.
+Edite [`data/links.json`](data/links.json) e recarregue a página.
 
-| Field | What it controls |
+| Campo | O que controla |
 | :--- | :--- |
-| `profile` | `handle`, optional `bio` (empty by default), `meta` entries with a `label` and optional `icon` and `url`, copyable `contact` with `label` and `value`, and `shareUrl` |
-| `socials` | Header icons. Each item uses `label` as its accessible name and provides an `icon` and a `url` |
-| `highlight` | Optional featured card with `section`, `title`, `description`, `badge`, `meta`, `actionLabel`, `url` and optional `image`. Use a file in `assets/images/` or an HTTPS image URL. An empty image uses the abstract placeholder |
-| `sections` | Groups with `id`, `title` and `links`. Each link has a `title` and `url`, with optional `subtitle` and `icon`. The page numbers sections automatically |
-| `footer` | Footer text. The default is `@techwithcamila • 2027` |
+| `profile` | `handle`, `bio` opcional (vazia por padrão), itens de `meta` com `label` e `icon` e `url` opcionais, `contact` copiável com `label` e `value`, e `shareUrl` |
+| `socials` | Ícones no cabeçalho. Cada item usa `label` como nome acessível e tem `icon` e `url` |
+| `highlight` | Card opcional com `section`, `title`, `description`, `badge`, `meta`, `actionLabel`, `url` e `image` opcional. Use um arquivo em `assets/images/` ou uma URL HTTPS de imagem. Com o campo vazio, o card usa o visual abstrato |
+| `sections` | Grupos com `id`, `title` e `links`. Cada link tem `title` e `url`, com `subtitle` e `icon` opcionais. A página numera as seções automaticamente |
+| `footer` | Texto do rodapé. O padrão é `@techwithcamila • 2027` |
 
-Use HTTPS or `mailto:` for link destinations. Keep email links and contact fields limited to the profile’s public business address.
+Use HTTPS ou `mailto:` como destino dos links. Nos links de e-mail e campos de contato, use apenas o endereço comercial público do perfil.
 
-Supported icons are `spark`, `globe`, `instagram`, `youtube`, `github`, `tiktok`, `x`, `linkedin`, `folder`, `book`, `code`, `mail`, `link` and `play`.
+Os ícones disponíveis são `spark`, `globe`, `instagram`, `youtube`, `github`, `tiktok`, `x`, `linkedin`, `folder`, `book`, `code`, `mail`, `link` e `play`.
 
-An example item inside a section’s `links` array.
+Exemplo de item no array `links` de uma seção.
 
 ```json
 {
-  "title": "Projects in progress",
-  "subtitle": "Browse current projects",
+  "title": "Projetos em andamento",
+  "subtitle": "Veja os projetos atuais",
   "url": "https://example.com/projects",
   "icon": "folder"
 }
 ```
 
-See the [visual identity guide](docs/identidade-visual.md) for the palette, typography and image style.
+Consulte o [guia de identidade visual](docs/identidade-visual.md) para ver a paleta, a tipografia e o estilo das imagens.
 
-## Verification
+## Verificação
 
 ```bash
 python3 scripts/checar-site.py --sem-rede
 ```
 
-The script checks the site’s JSON, HTML, CSS, JavaScript, local files and content rules. Run it without `--sem-rede` to include external HTTP checks, which report failures as warnings.
+O script confere o JSON, o HTML, o CSS, o JavaScript, os arquivos locais e as regras de conteúdo. Execute sem `--sem-rede` para incluir as checagens HTTP externas, cujas falhas aparecem como avisos.
 
-The [verification workflow](.github/workflows/verificar-site.yml) also runs `python3 scripts/capturar-telas.py --saida screenshots` with Chrome or Chromium and uploads mobile and desktop captures as an artifact.
+O [workflow de verificação](.github/workflows/verificar-site.yml) também roda `python3 scripts/capturar-telas.py --saida screenshots` com Chrome ou Chromium e envia as capturas de celular e desktop como artefato.
 
-## Publishing
+## Publicação
 
-Camila reviews, commits and pushes changes in GitHub Desktop. The [publishing workflow](.github/workflows/publicar-pages.yml) runs manually from `main` with GitHub Actions configured as the Pages source. It packages `index.html`, `.nojekyll`, `assets/` and `data/links.json`. See the [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages) for repository visibility and plan requirements.
+Camila revisa as alterações e faz o commit e o push pelo GitHub Desktop. O [workflow de publicação](.github/workflows/publicar-pages.yml) roda por acionamento manual em `main`, com GitHub Actions configurado como fonte do Pages. Ele empacota `index.html`, `.nojekyll`, `assets/` e `data/links.json`. Consulte a [documentação do GitHub Pages](https://docs.github.com/pt/pages/getting-started-with-github-pages/about-github-pages) para ver os requisitos de plano e visibilidade do repositório.
 
-## Author
+## Autora
 
 <div align="center">
 
 ### Camila Sanchez
 
-**Tech with Camila · Brazil 🇧🇷**
+**Tech with Camila · Brasil 🇧🇷**
 
 [![GitHub](https://img.shields.io/badge/GitHub-camilaasanchez-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/camilaasanchez)
 
