@@ -1,152 +1,152 @@
-# Link na bio · @techwithcamila
+<div align="center">
 
-Página estática de links do perfil `@techwithcamila`. O site reúne, em um só lugar, os endereços que entram na bio das redes.
+🇺🇸 **English** · 🇧🇷 [Português (Brasil)](README.pt-BR.md)
 
-O projeto usa HTML, CSS e JavaScript puros, sem etapa de build. O endereço previsto no GitHub Pages é `https://techwithcamila.github.io`.
+# ✦ Tech with Camila
 
-O perfil é faceless: o avatar é a foto `assets/images/avatar.jpg`, um círculo com o gradiente lilás esfumado, sem rosto, texto, monograma ou borda. A página não mostra uma frase de bio abaixo do handle.
+**One link in bio. A home for everything I share.**
 
-## Estrutura do projeto
+A static page for the Tech with Camila profile, built with HTML, CSS and JavaScript.
+
+![HTML](https://img.shields.io/badge/HTML-Static-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-Responsive-663399?style=for-the-badge&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Hosting-A78BFA?style=for-the-badge&logo=github&logoColor=white)
+
+[About](#about) · [Showcase](#showcase) · [Getting Started](#getting-started) · [Architecture](#architecture) · [Customization](#customization) · [Verification](#verification) · [Publishing](#publishing) · [Author](#author)
+
+</div>
+
+---
+
+## About
+
+**Tech with Camila** brings social profiles, a featured resource and groups of links together on one page. A soft lilac gradient, an abstract avatar and the self-hosted Outfit font carry the profile’s visual identity.
+
+The page loads its content from a single JSON file and runs directly in the browser without a build step.
+
+## Showcase
+
+<div align="center">
+
+[**Explore the live link-in-bio page ↗**](https://techwithcamila.github.io/)
+
+</div>
+
+The live site includes grouped links, a featured card, a share button and a copyable business contact.
+
+## Getting Started
+
+Use Python 3 from the project directory to serve the same public files used by the site. The server binds to loopback so the preview stays on your machine.
+
+```bash
+python3 - <<'PY'
+import runpy
+from http.server import ThreadingHTTPServer
+
+preview = runpy.run_path("scripts/capturar-telas.py")
+host = preview["host_loopback"]()
+with ThreadingHTTPServer((host, 8000), preview["HandlerSite"]) as server:
+    print(f"Preview: http://{host}:8000/", flush=True)
+    server.serve_forever()
+PY
+```
+
+Open the address printed by the server. The page needs HTTP access to load its JSON. Press Ctrl+C to stop the server.
+
+## Architecture
 
 ```text
 .
-├── .cursor
-│   ├── rules
-│   │   └── identidade-visual.mdc
-│   └── skills
-│       └── verificar-site
-│           └── SKILL.md
-├── .github
-│   └── workflows
-│       ├── publicar-pages.yml
-│       └── verificar-site.yml
-├── .gitignore
-├── .nojekyll
-├── README.md
 ├── index.html
-├── assets
-│   ├── css
-│   │   └── styles.css
-│   ├── fonts
-│   │   ├── OFL.txt
-│   │   ├── outfit-latin-ext.woff2
-│   │   └── outfit-latin.woff2
-│   ├── images
-│   │   ├── .gitkeep
-│   │   ├── avatar.jpg
-│   │   └── favicon.svg
-│   └── js
-│       └── main.js
-├── data
-│   └── links.json
-├── docs
-│   └── identidade-visual.md
-└── scripts
-    ├── capturar-telas.py
-    └── checar-site.py
+├── .nojekyll
+├── assets/
+│   ├── css/styles.css
+│   ├── fonts/
+│   ├── images/
+│   └── js/main.js
+├── data/links.json
+├── docs/identidade-visual.md
+├── scripts/
+│   ├── capturar-telas.py
+│   └── checar-site.py
+├── .github/workflows/
+│   ├── publicar-pages.yml
+│   └── verificar-site.yml
+├── README.md
+└── README.pt-BR.md
 ```
 
-- `index.html`: página principal, com cabeçalho, área dos links e fallback para quando o JavaScript estiver desligado.
-- `assets/css/styles.css`: visual calmo, com a paleta lilás suave e fundo em degradê esfumado.
-- `assets/fonts/`: a fonte Outfit fica no próprio repositório, sem CDN de terceiros.
-- `assets/js/main.js`: lê `data/links.json` e monta o cabeçalho, o destaque, as seções e os cards. Os ícones de marca (X, Instagram, LinkedIn, YouTube, GitHub e TikTok) usam os traçados do Simple Icons, gravados no próprio arquivo.
-- `data/links.json`: textos do perfil, redes, destaque e seções de links.
-- `assets/images/`: imagens do site. O `avatar.jpg` é a foto de perfil. O `favicon.svg` é o círculo com o mesmo gradiente lilás, sem letra.
-- `.nojekyll`: pede ao GitHub Pages para servir os arquivos estáticos diretamente.
-- `.cursor/rules/identidade-visual.mdc` e `docs/identidade-visual.md`: diretrizes de identidade visual do perfil.
-- `scripts/checar-site.py`: checagens mecânicas do site, só com a biblioteca padrão do Python.
-- `scripts/capturar-telas.py`: sobe o servidor local e grava screenshots de celular e desktop.
-- `.github/workflows/verificar-site.yml`: roda a checagem e publica os screenshots no GitHub Actions.
-- `.github/workflows/publicar-pages.yml`: publica os arquivos do site no GitHub Pages quando acionado manualmente a partir de `main`.
-- `.cursor/skills/verificar-site/SKILL.md`: passo a passo para um agente verificar o próprio trabalho.
+| File or directory | Responsibility |
+| :--- | :--- |
+| [`index.html`](index.html) | Page structure and a fallback when JavaScript is disabled |
+| [`styles.css`](assets/css/styles.css), [fonts](assets/fonts/) and [images](assets/images/) | Responsive styling, local Outfit font files, abstract avatar, article cover and favicon |
+| [`main.js`](assets/js/main.js) | Renders the profile, featured card and grouped links, and handles sharing and copying the contact. Social icons use inline Simple Icons paths |
+| [`links.json`](data/links.json) | Content for the profile, social icons, featured card, link groups and footer |
+| [Verification scripts](scripts/) | Site checks and mobile and desktop screenshots |
+| [GitHub Actions workflows](.github/workflows/) | Site verification and manual GitHub Pages publishing |
 
-## Como editar `data/links.json`
+### Rendering flow
 
-Abra `data/links.json` e altere os blocos abaixo.
+```mermaid
+flowchart LR
+    HTML["index.html"] --> JS["assets/js/main.js"]
+    JSON["data/links.json"] --> JS
+    JS --> PAGE["Profile, featured card and link groups"]
+    CSS["Styles, fonts and images"] --> PAGE
+```
 
-### `profile`
+## Customization
 
-- `handle`: o @ do perfil.
-- `bio`: texto curto abaixo do nome. Se ficar vazio, a linha da bio não aparece.
-- `meta`: lista curta de contexto. Cada item tem `label` e, se quiser, `icon` e `url`.
-- `contact`: linha copiável. Use `label` e `value`. O contato público da página é `Business and collabs:` com o e-mail `techwithcamila@gmail.com`.
-- `shareUrl`: endereço usado pelo botão de compartilhar.
+Edit [`data/links.json`](data/links.json) and reload the page.
 
-### `socials`
+| Field | What it controls |
+| :--- | :--- |
+| `profile` | `handle`, optional `bio` (empty by default), `meta` entries with a `label` and optional `icon` and `url`, copyable `contact` with `label` and `value`, and `shareUrl` |
+| `socials` | Header icons. Each item uses `label` as its accessible name and provides an `icon` and a `url` |
+| `highlight` | Optional featured card with `section`, `title`, `description`, `badge`, `meta`, `actionLabel`, `url` and optional `image`. Use a file in `assets/images/` or an HTTPS image URL. An empty image uses the abstract placeholder |
+| `sections` | Groups with `id`, `title` and `links`. Each link has a `title` and `url`, with optional `subtitle` and `icon`. The page numbers sections automatically |
+| `footer` | Footer text. The default is `@techwithcamila • 2027` |
 
-Fileira de ícones abaixo do cabeçalho. Cada item precisa de `url` e `icon`. `label` vira o nome acessível do ícone.
+Use HTTPS or `mailto:` for link destinations. Keep email links and contact fields limited to the profile’s public business address.
 
-Ícones aceitos: `spark`, `globe`, `instagram`, `youtube`, `github`, `tiktok`, `x`, `linkedin`, `folder`, `book`, `code`, `mail`, `link`, `play`.
+Supported icons are `spark`, `globe`, `instagram`, `youtube`, `github`, `tiktok`, `x`, `linkedin`, `folder`, `book`, `code`, `mail`, `link` and `play`.
 
-### `highlight`
-
-Bloco visual opcional, com composição abstrata da paleta. Se o objeto não existir, a seção não aparece.
-
-- `section`: título da seção. A página acrescenta a numeração, como `01`.
-- `title`, `description`, `badge`, `meta`, `actionLabel`
-- `url`: destino do card
-- `image`: caminho em `assets/images/` ou URL `https://`. Se estiver vazio, a página mostra um visual placeholder sem rosto.
-
-### `sections`
-
-Lista de grupos. Cada seção tem `id`, `title` e `links`. A página numera as seções automaticamente.
-
-Cada link precisa de `title` e `url`. Os campos `subtitle` e `icon` são opcionais. Use apenas endereços `https://` ou `mailto:`.
-
-Exemplo de item:
+An example item inside a section’s `links` array.
 
 ```json
 {
-  "id": "projetos",
-  "title": "[Exemplo] projetos em andamento",
-  "subtitle": "[Exemplo] lista de projetos",
-  "url": "https://example.com/projetos",
+  "title": "Projects in progress",
+  "subtitle": "Browse current projects",
+  "url": "https://example.com/projects",
   "icon": "folder"
 }
 ```
 
-### `footer`
+See the [visual identity guide](docs/identidade-visual.md) for the palette, typography and image style.
 
-Texto do rodapé. O padrão da página é `@techwithcamila • 2026`.
-
-Adicione links a `data/links.json` quando os destinos finais estiverem prontos. O único e-mail permitido neste arquivo é o contato público `techwithcamila@gmail.com`.
-
-Depois de salvar, recarregue a página no navegador.
-
-## Como visualizar localmente
-
-Como a página busca `data/links.json`, ela precisa ser aberta por um servidor HTTP. Abrir o `index.html` direto no navegador pode falhar.
-
-Na pasta do projeto, rode um servidor HTTP preso à interface de loopback, na porta 8000. Depois abra no navegador a página servida nessa porta.
-
-No VS Code, também dá para usar a extensão Live Server: clique com o botão direito em `index.html` e escolha **Open with Live Server**.
-
-## Verificação
-
-Antes de considerar uma mudança pronta, rode a checagem mecânica na pasta do projeto:
+## Verification
 
 ```bash
-python3 scripts/checar-site.py
+python3 scripts/checar-site.py --sem-rede
 ```
 
-O script confere o JSON, o HTML, os arquivos locais, o formato dos links e as regras do site. Ele sai com erro se algo reprovar. A checagem HTTP dos links externos aparece só como aviso.
+The script checks the site’s JSON, HTML, CSS, JavaScript, local files and content rules. Run it without `--sem-rede` to include external HTTP checks, which report failures as warnings.
 
-Em seguida, gere as capturas de celular e desktop:
+The [verification workflow](.github/workflows/verificar-site.yml) also runs `python3 scripts/capturar-telas.py --saida screenshots` with Chrome or Chromium and uploads mobile and desktop captures as an artifact.
 
-```bash
-python3 scripts/capturar-telas.py --saida screenshots
-```
+## Publishing
 
-Compare as imagens com o estado anterior da página. No GitHub, o workflow `Verificar site` repete esses passos e guarda os screenshots como artifact.
+Camila reviews, commits and pushes changes in GitHub Desktop. The [publishing workflow](.github/workflows/publicar-pages.yml) runs manually from `main` with GitHub Actions configured as the Pages source. It packages `index.html`, `.nojekyll`, `assets/` and `data/links.json`. See the [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages) for repository visibility and plan requirements.
 
-## Como ativar o GitHub Pages depois
+## Author
 
-Para publicar de um repositório pessoal privado, a conta proprietária precisa do GitHub Pro. Repositórios privados de organizações precisam de GitHub Team ou Enterprise. O site publicado é público, enquanto o repositório pode permanecer privado. [Documentação do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+<div align="center">
 
-1. Em **Settings** → **Pages** → **Build and deployment**, selecione **GitHub Actions** como fonte.
-2. Em **Actions** → **Publicar no GitHub Pages**, clique em **Run workflow** e selecione `main`.
-3. Confirme a publicação pelo endereço mostrado no ambiente `github-pages`.
+### Camila Sanchez
 
-O workflow empacota `index.html`, `assets/` e `data/links.json` e só roda sob acionamento manual. Use o mesmo workflow para publicar atualizações.
+**Tech with Camila · Brazil 🇧🇷**
 
-O endereço esperado é `https://techwithcamila.github.io`.
+[![GitHub](https://img.shields.io/badge/GitHub-camilaasanchez-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/camilaasanchez)
+
+</div>
