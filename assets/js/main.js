@@ -658,7 +658,7 @@
         }
 
         if (footerEl) {
-          footerEl.textContent = asText(data.footer) || "@techwithcamila • 2026";
+          footerEl.textContent = asText(data.footer) || "@techwithcamila • 2027";
         }
 
         setStatus("", false);
